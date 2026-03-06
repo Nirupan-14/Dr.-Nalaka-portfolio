@@ -1,26 +1,50 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+  /* Light mode (default) */
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-surface: 244 246 251;
+    /* #f4f6fb */
+    --color-surface-2: 238 240 248;
+    /* #eef0f8 */
+    --color-card: 255 255 255;
+    /* #ffffff */
+    --color-card-2: 248 249 253;
+    /* #f8f9fd */
+    --color-foreground: 10 14 26;
+    /* #0a0e1a */
+  }
+
+  /* Dark mode */
+  .dark {
+    --color-surface: 10 14 26;
+    /* #0a0e1a */
+    --color-surface-2: 15 21 37;
+    /* #0f1525 */
+    --color-card: 17 24 39;
+    /* #111827 */
+    --color-card-2: 13 20 36;
+    /* #0d1424 */
+    --color-foreground: 244 246 251;
+    /* #f4f6fb */
   }
 }
 
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-foreground));
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
