@@ -79,7 +79,7 @@ export function Hero() {
                                 </div>
 
                                 <h3 className="font-display text-2xl font-bold mb-1">{portfolioData.person.name}</h3>
-                                <p className="text-brand-gold font-medium text-sm mb-8">{portfolioData.person.role}</p>
+                                <p className="text-brand-gold font-medium text-sm mb-8">{portfolioData.person.title}</p>
 
                                 <div className="w-full space-y-4 mb-8">
                                     <div className="flex items-start gap-3 text-left">
